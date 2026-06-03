@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خاتم قباء - Khatem Quba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Elm-Regular:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Elm-Regular';
+            src: url('Elm-Regular.ttf') format('truetype');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Elm-Bold';
+            src: url('Elm-Bold.ttf') format('truetype');
+            font-weight: 700;
+        }
+
+        @font-face {
+            font-family: 'Elm-Light';
+            src: url('Elm-Light.ttf') format('truetype');
+            font-weight: 300;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #D4AF37;
+            --gold-light: #F4E4C1;
+            --dark-bg: #0F1419;
+            --dark-card: #1A1F2E;
+            --dark-surface: #242B3A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B9C3;
+            --text-tertiary: #7A8391;
+            --accent-cyan: #00E5D5;
+            --accent-blue: #0084FF;
+            --border-color: rgba(212, 175, 55, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #131820 100%);
+            color: var(--text-primary);
+            font-family: 'Elm-Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 2.5rem;
+            right: 2.5rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 1000;
+            background: rgba(15, 20, 25, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .lang-btn {
+            padding: 8px 14px;
+            background: transparent;
+            color: var(--text-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-family: 'Elm-Regular', sans-serif;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--gold-light) 100%);
+            color: #1A1F2E;
+            border-color: var(--primary-gold);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0F1419 0%, #1A1F2E 100%);
+        }
+
+        .hero-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.4;
+            background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .logo-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: var(--primary-gold);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-content h1 {
+            background: linear-gradient(135deg, #F4E4C1 0%, #D4AF37 50%, #F4E4C1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.1s backwards;
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .btn-primary {
+            padding: 14px 48px;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--gold-light) 100%);
+            color: #1A1F2E;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Elm-Regular', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-secondary {
+            padding: 14px 48px;
+            background: transparent;
+            color: var(--primary-gold);
+            border: 1.5px solid var(--primary-gold);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Elm-Regular', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, #0F1419 0%, #131820 50%, #0F1419 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateX(8px);
+        }
+
+        .feature-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            min-width: 50px;
+        }
+
+        .feature-text h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-text p {
+            font-size: 0.95rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Objectives Section */
+        .objectives {
+            background: linear-gradient(180deg, #131820 0%, #0F1419 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .objective-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .objective-card:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .objective-card h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .objective-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Crowd System Section */
+        .crowd-system {
+            background: linear-gradient(180deg, #0F1419 0%, #131820 100%);
+        }
+
+        .crowd-explanation {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .crowd-explanation p {
+            margin-bottom: 1rem;
+        }
+
+        .crowd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .crowd-item {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .crowd-item h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .crowd-bar-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .crowd-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .crowd-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .crowd-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-gold) 0%, var(--accent-cyan) 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* AI Assistant Section */
+        .ai-assistant {
+            background: linear-gradient(180deg, #131820 0%, #0F1419 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .ai-explanation {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .ai-explanation h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-gold);
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .ai-feature {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .ai-feature p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation Section */
+        .navigation {
+            background: linear-gradient(180deg, #0F1419 0%, #131820 100%);
+        }
+
+        .nav-explanation {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            padding: 2.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .nav-explanation h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-gold);
+        }
+
+        .nav-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .nav-feature {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .nav-feature h4 {
+            color: var(--primary-gold);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-feature p {
+            font-size: 0.9rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(180deg, #131820 0%, #0F1419 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .service-card h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-btn {
+            padding: 10px 20px;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--primary-gold);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Elm-Regular', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .service-btn:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: var(--primary-gold);
+        }
+
+        /* Impact Section */
+        .impact {
+            background: linear-gradient(180deg, #0F1419 0%, #131820 100%);
+        }
+
+        .impact-explanation {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* App Mockup Section */
+        .app-mockup {
+            background: linear-gradient(180deg, #131820 0%, #0F1419 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mockup-explanation {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .mockup-frame {
+            aspect-ratio: 9 / 16;
+            background: linear-gradient(135deg, #1A1F2E 0%, #242B3A 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .mockup-notch {
+            position: absolute;
+            top: 12px;
+            width: 40%;
+            height: 20px;
+            background: #0F1419;
+            border-radius: 0 0 24px 24px;
+            z-index: 10;
+        }
+
+        .mockup-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A1F2E 0%, #242B3A 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .mockup-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            width: 60px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mockup-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .mockup-description {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, #0F1419 100%);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #F4E4C1 0%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-content p {
+            color: var(--text-tertiary);
+            margin-bottom: 2rem;
+        }
+
+        .footer-credits {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .footer-credit-item {
+            color: var(--text-tertiary);
+        }
+
+        .footer-credit-label {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .section-container {
+                padding: 4rem 1.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .footer-credits {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ar" onclick="switchLang('ar')">العربية</button>
+        <button class="lang-btn" data-lang="en" onclick="switchLang('en')">English</button>
+        <button class="lang-btn" data-lang="fr" onclick="switchLang('fr')">Français</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-backdrop"></div>
+        <div class="hero-content">
+            <div class="logo-badge" data-ar="منصة ذكية لمسجد قباء" data-en="Smart Platform for Quba Mosque" data-fr="Plateforme Intelligente pour la Mosquée Quba">منصة ذكية لمسجد قباء</div>
+            
+            <h1 data-ar="خاتم قباء" data-en="Khatem Quba" data-fr="Khatem Quba">خاتم قباء</h1>
+            
+            <p class="hero-tagline" data-ar="تحويل تجربة الزوار من خلال الذكاء الاصطناعي والتقنية الذكية" data-en="Transform Visitor Experience Through AI and Smart Technology" data-fr="Transformer l'Expérience des Visiteurs Grâce à l'IA et la Technologie Intelligente">تحويل تجربة الزوار من خلال الذكاء الاصطناعي والتقنية الذكية</p>
+            
+            <p class="hero-description" data-ar="منصة رقمية متكاملة تجمع بين الابتكار التكنولوجي والحفاظ على الهوية الثقافية. تعزز تجربة الزوار في مسجد قباء من خلال التوجيه الذكي وإدارة الازدحام والخدمات التفاعلية." data-en="An integrated digital platform that combines technological innovation with cultural preservation. It enhances the visitor experience at Quba Mosque through smart guidance, crowd management, and interactive services." data-fr="Une plateforme numérique intégrée qui combine l'innovation technologique et la préservation culturelle. Elle améliore l'expérience des visiteurs à la Mosquée Quba grâce à des conseils intelligents, une gestion des foules et des services interactifs.">منصة رقمية متكاملة تجمع بين الابتكار التكنولوجي والحفاظ على الهوية الثقافية. تعزز تجربة الزوار في مسجد قباء من خلال التوجيه الذكي وإدارة الازدحام والخدمات التفاعلية.</p>
+            
+            <div class="cta-buttons">
+                <button class="btn-primary" data-ar="اكتشف الآن" data-en="Discover Now" data-fr="Découvrir Maintenant">اكتشف الآن</button>
+                <button class="btn-secondary" data-ar="المزيد من المعلومات" data-en="Learn More" data-fr="En Savoir Plus">المزيد من المعلومات</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="section-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-ar="حول المنصة" data-en="About the Platform" data-fr="À Propos de la Plateforme">حول المنصة</h2>
+                    <p data-ar="خاتم قباء هي منصة رقمية ذكية مصممة خصيصاً لتحسين تجربة الزوار في مسجد قباء. تستخدم المنصة تقنيات الذكاء الاصطناعي والتعلم الآلي لتقديم حلول متطورة وشاملة." data-en="Khatem Quba is a smart digital platform designed specifically to improve the visitor experience at Quba Mosque. The platform uses artificial intelligence and machine learning technologies to provide advanced and comprehensive solutions." data-fr="Khatem Quba est une plateforme numérique intelligente conçue spécifiquement pour améliorer l'expérience des visiteurs à la Mosquée Quba. La plateforme utilise les technologies de l'IA et de l'apprentissage automatique pour fournir des solutions avancées et complètes.">خاتم قباء هي منصة رقمية ذكية مصممة خصيصاً لتحسين تجربة الزوار في مسجد قباء. تستخدم المنصة تقنيات الذكاء الاصطناعي والتعلم الآلي لتقديم حلول متطورة وشاملة.</p>
+                    <p data-ar="تعكس التسمية 'خاتم قباء' الإرث التاريخي والروحي للبئر الموجود داخل المسجد، مما يجمع بين التراث والابتكار في منصة واحدة شاملة." data-en="The name 'Khatem Quba' reflects the historical and spiritual heritage of the well located inside the mosque, combining tradition and innovation in one comprehensive platform." data-fr="Le nom 'Khatem Quba' reflète l'héritage historique et spirituel du puits situé à l'intérieur de la mosquée, combinant la tradition et l'innovation dans une seule plateforme complète.">تعكس التسمية 'خاتم قباء' الإرث التاريخي والروحي للبئر الموجود داخل المسجد، مما يجمع بين التراث والابتكار في منصة واحدة شاملة.</p>
+                </div>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-number">01</div>
+                        <div class="feature-text">
+                            <h3 data-ar="التوجيه الذكي" data-en="Smart Guidance" data-fr="Orientation Intelligente">التوجيه الذكي</h3>
+                            <p data-ar="نظام ملاحة متقدم يرشد الزوار إلى المناطق المختلفة مع الأخذ بعين الاعتبار الازدحام الحالي والمسارات الأمثل." data-en="An advanced navigation system that guides visitors to different areas considering current crowding and optimal routes." data-fr="Un système de navigation avancé qui guide les visiteurs vers différentes zones en tenant compte de l'encombrement actuel et des itinéraires optimaux.">نظام ملاحة متقدم يرشد الزوار إلى المناطق المختلفة مع الأخذ بعين الاعتبار الازدحام الحالي والمسارات الأمثل.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-number">02</div>
+                        <div class="feature-text">
+                            <h3 data-ar="إدارة الازدحام" data-en="Crowd Management" data-fr="Gestion des Foules">إدارة الازدحام</h3>
+                            <p data-ar="مراقبة فعّالة للكثافة السكانية في مختلف أقسام المسجد مع توصيات فورية لتوزيع الزوار." data-en="Effective monitoring of population density across different mosque sections with real-time recommendations for visitor distribution." data-fr="Un suivi efficace de la densité de population dans différentes sections de la mosquée avec des recommandations en temps réel pour la distribution des visiteurs.">مراقبة فعّالة للكثافة السكانية في مختلف أقسام المسجد مع توصيات فورية لتوزيع الزوار.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-number">03</div>
+                        <div class="feature-text">
+                            <h3 data-ar="الخدمات التفاعلية" data-en="Interactive Services" data-fr="Services Interactifs">الخدمات التفاعلية</h3>
+                            <p data-ar="تطبيق متكامل يوفر طلب الخدمات والدعم الفوري والتقارير المباشرة مع المساعد الذكي." data-en="A comprehensive application that provides service requests, instant support, and real-time reports with the AI assistant." data-fr="Une application complète qui fournit des demandes de services, un support instantané et des rapports en temps réel avec l'assistant IA.">تطبيق متكامل يوفر طلب الخدمات والدعم الفوري والتقارير المباشرة مع المساعد الذكي.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-number">04</div>
+                        <div class="feature-text">
+                            <h3 data-ar="التحليلات المتقدمة" data-en="Advanced Analytics" data-fr="Analyses Avancées">التحليلات المتقدمة</h3>
+                            <p data-ar="تقارير شاملة وتحليلات عميقة تساعد إدارة المسجد على اتخاذ قرارات مستنيرة وتحسين الخدمات." data-en="Comprehensive reports and deep analytics that help mosque management make informed decisions and improve services." data-fr="Des rapports complets et des analyses approfondies qui aident la gestion de la mosquée à prendre des décisions éclairées et à améliorer les services.">تقارير شاملة وتحليلات عميقة تساعد إدارة المسجد على اتخاذ قرارات مستنيرة وتحسين الخدمات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section class="objectives">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="الأهداف الرئيسية" data-en="Core Objectives" data-fr="Objectifs Principaux">الأهداف الرئيسية</h2>
+            <p class="section-subtitle" data-ar="تركز المنصة على تحقيق مجموعة من الأهداف الاستراتيجية المرتبطة بتحسين تجربة الزوار والعمليات التشغيلية." data-en="The platform focuses on achieving strategic objectives related to improving visitor experience and operational processes." data-fr="La plateforme se concentre sur la réalisation d'objectifs stratégiques liés à l'amélioration de l'expérience des visiteurs et des processus opérationnels.">تركز المنصة على تحقيق مجموعة من الأهداف الاستراتيجية المرتبطة بتحسين تجربة الزوار والعمليات التشغيلية.</p>
+
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <h3 data-ar="تحسين تجربة الزوار" data-en="Enhancing Visitor Experience" data-fr="Amélioration de l'Expérience">تحسين تجربة الزوار</h3>
+                    <p data-ar="توفير تجربة سلسة وسهلة للزوار من دخولهم المسجد إلى مغادرتهم من خلال توجيه ذكي وخدمات مخصصة." data-en="Providing a seamless and easy experience for visitors from entry to exit through smart guidance and personalized services." data-fr="Offrir une expérience transparente et facile aux visiteurs de l'entrée à la sortie grâce à des conseils intelligents et des services personnalisés.">توفير تجربة سلسة وسهلة للزوار من دخولهم المسجد إلى مغادرتهم من خلال توجيه ذكي وخدمات مخصصة.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="دعم التحول الرقمي" data-en="Digital Transformation Support" data-fr="Soutien de la Transformation">دعم التحول الرقمي</h3>
+                    <p data-ar="المساهمة في رؤية المملكة 2030 من خلال تطبيق التقنيات الحديثة في المؤسسات الدينية والحكومية." data-en="Contributing to Saudi Vision 2030 by implementing modern technologies in religious and government institutions." data-fr="Contribuer à la Vision 2030 du Royaume en mettant en œuvre les technologies modernes dans les institutions religieuses et gouvernementales.">المساهمة في رؤية المملكة 2030 من خلال تطبيق التقنيات الحديثة في المؤسسات الدينية والحكومية.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="إدارة الزحام الذكية" data-en="Smart Crowd Management" data-fr="Gestion Intelligente des Foules">إدارة الزحام الذكية</h3>
+                    <p data-ar="توزيع فعّال للزوار عبر مختلف أقسام المسجد مما يقلل الازدحام ويزيد من الراحة والأمان." data-en="Effective distribution of visitors across different mosque sections reducing congestion and increasing comfort and safety." data-fr="Distribution efficace des visiteurs dans différentes sections de la mosquée, réduisant l'encombrement et augmentant le confort et la sécurité.">توزيع فعّال للزوار عبر مختلف أقسام المسجد مما يقلل الازدحام ويزيد من الراحة والأمان.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="تحسين الإمكانية الوصولية" data-en="Accessibility Improvement" data-fr="Amélioration de l'Accessibilité">تحسين الإمكانية الوصولية</h3>
+                    <p data-ar="ضمان وصول سهل للجميع خاصة لذوي الاحتياجات الخاصة من خلال واجهات صديقة وتوجيهات مخصصة." data-en="Ensuring easy access for everyone, especially people with special needs, through user-friendly interfaces and tailored guidance." data-fr="Assurer un accès facile pour tous, en particulier les personnes handicapées, grâce à des interfaces conviviales et des conseils personnalisés.">ضمان وصول سهل للجميع خاصة لذوي الاحتياجات الخاصة من خلال واجهات صديقة وتوجيهات مخصصة.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="تسهيل الملاحة" data-en="Navigation Facilitation" data-fr="Facilitation de la Navigation">تسهيل الملاحة</h3>
+                    <p data-ar="توفير خريطة ذكية وملاحة دقيقة تساعد الزوار على الوصول إلى المناطق المطلوبة بسهولة وسرعة." data-en="Providing smart mapping and accurate navigation that helps visitors reach desired areas easily and quickly." data-fr="Fournir une cartographie intelligente et une navigation précise qui aide les visiteurs à atteindre les zones souhaitées facilement et rapidement.">توفير خريطة ذكية وملاحة دقيقة تساعد الزوار على الوصول إلى المناطق المطلوبة بسهولة وسرعة.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="تسريع الاستجابة للطوارئ" data-en="Emergency Response Acceleration" data-fr="Accélération de la Réaction">تسريع الاستجابة للطوارئ</h3>
+                    <p data-ar="نظام سريع وفعّال للإبلاغ عن الحالات الطارئة والاستجابة الفورية بما يضمن سلامة الجميع." data-en="A fast and effective system for reporting emergencies with immediate response ensuring everyone's safety." data-fr="Un système rapide et efficace de signalement des urgences avec une réaction immédiate garantissant la sécurité de tous.">نظام سريع وفعّال للإبلاغ عن الحالات الطارئة والاستجابة الفورية بما يضمن سلامة الجميع.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="تفعيل السياحة الذكية" data-en="Smart Tourism Enablement" data-fr="Activation du Tourisme Intelligent">تفعيل السياحة الذكية</h3>
+                    <p data-ar="توفير معلومات ثقافية وتاريخية شاملة تثري معرفة الزوار بأهمية وجمال مسجد قباء التاريخي." data-en="Providing comprehensive cultural and historical information that enriches visitors' knowledge of Quba Mosque's significance and beauty." data-fr="Fournir des informations culturelles et historiques complètes qui enrichissent la connaissance des visiteurs sur l'importance et la beauté de la Mosquée Quba.">توفير معلومات ثقافية وتاريخية شاملة تثري معرفة الزوار بأهمية وجمال مسجد قباء التاريخي.</p>
+                </div>
+
+                <div class="objective-card">
+                    <h3 data-ar="التواصل التفاعلي" data-en="Interactive Communication" data-fr="Communication Interactive">التواصل التفاعلي</h3>
+                    <p data-ar="بناء قنوات تواصل فعّالة بين إدارة المسجد والزوار لجمع الملاحظات وتحسين الخدمات بشكل مستمر." data-en="Building effective communication channels between mosque management and visitors to gather feedback and continuously improve services." data-fr="Établir des canaux de communication efficaces entre la gestion de la mosquée et les visiteurs pour recueillir des commentaires et améliorer continuellement les services.">بناء قنوات تواصل فعّالة بين إدارة المسجد والزوار لجمع الملاحظات وتحسين الخدمات بشكل مستمر.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crowd System Section -->
+    <section class="crowd-system">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="نظام إدارة الازدحام الذكي" data-en="Smart Crowd Management System" data-fr="Système de Gestion Intelligente des Foules">نظام إدارة الازدحام الذكي</h2>
+            
+            <div class="crowd-explanation">
+                <h3 data-ar="كيفية عمل النظام" data-en="How It Works" data-fr="Comment ça marche">كيفية عمل النظام</h3>
+                <p data-ar="يستخدم النظام مستشعرات ذكية وتقنية الذكاء الاصطناعي لمراقبة الكثافة في الوقت الفعلي. يتم تحديث البيانات باستمرار لتوفير أدق المعلومات عن الأماكن المتاحة وتوصيات التوجيه الأمثل." data-en="The system uses smart sensors and AI technology to monitor population density in real-time. Data is continuously updated to provide accurate information about available spaces and optimal routing recommendations." data-fr="Le système utilise des capteurs intelligents et la technologie de l'IA pour surveiller la densité de population en temps réel. Les données sont continuellement mises à jour pour fournir des informations précises sur les espaces disponibles et les recommandations de routage optimales.">يستخدم النظام مستشعرات ذكية وتقنية الذكاء الاصطناعي لمراقبة الكثافة في الوقت الفعلي. يتم تحديث البيانات باستمرار لتوفير أدق المعلومات عن الأماكن المتاحة وتوصيات التوجيه الأمثل.</p>
+            </div>
+
+            <div class="crowd-grid">
+                <div class="crowd-item">
+                    <h3 data-ar="المصلى الداخلي للرجال" data-en="Men's Main Prayer Hall" data-fr="Salle de Prière Principale des Hommes">المصلى الداخلي للرجال</h3>
+                    <div class="crowd-bar-container">
+                        <div class="crowd-bar-label">
+                            <span data-ar="الإشغالية" data-en="Occupancy" data-fr="Occupation">الإشغالية</span>
+                            <span id="menVal">72</span>%
+                        </div>
+                        <div class="crowd-bar">
+                            <div class="crowd-bar-fill" id="menBar" style="width: 72%;"></div>
+                        </div>
+                    </div>
+                    <p data-ar="تقارير محدّثة كل دقيقة" data-en="Updated every minute" data-fr="Mise à jour chaque minute">تقارير محدّثة كل دقيقة</p>
+                </div>
+
+                <div class="crowd-item">
+                    <h3 data-ar="المصلى الداخلي للنساء" data-en="Women's Main Prayer Hall" data-fr="Salle de Prière Principale des Femmes">المصلى الداخلي للنساء</h3>
+                    <div class="crowd-bar-container">
+                        <div class="crowd-bar-label">
+                            <span data-ar="الإشغالية" data-en="Occupancy" data-fr="Occupation">الإشغالية</span>
+                            <span id="womenVal">58</span>%
+                        </div>
+                        <div class="crowd-bar">
+                            <div class="crowd-bar-fill" id="womenBar" style="width: 58%;"></div>
+                        </div>
+                    </div>
+                    <p data-ar="تقارير محدّثة كل دقيقة" data-en="Updated every minute" data-fr="Mise à jour chaque minute">تقارير محدّثة كل دقيقة</p>
+                </div>
+
+                <div class="crowd-item">
+                    <h3 data-ar="الساحة الغربية" data-en="Western Courtyard" data-fr="Cour Ouest">الساحة الغربية</h3>
+                    <div class="crowd-bar-container">
+                        <div class="crowd-bar-label">
+                            <span data-ar="الإشغالية" data-en="Occupancy" data-fr="Occupation">الإشغالية</span>
+                            <span id="westVal">45</span>%
+                        </div>
+                        <div class="crowd-bar">
+                            <div class="crowd-bar-fill" id="westBar" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                    <p data-ar="تقارير محدّثة كل دقيقة" data-en="Updated every minute" data-fr="Mise à jour chaque minute">تقارير محدّثة كل دقيقة</p>
+                </div>
+
+                <div class="crowd-item">
+                    <h3 data-ar="الساحة الشرقية" data-en="Eastern Courtyard" data-fr="Cour Est">الساحة الشرقية</h3>
+                    <div class="crowd-bar-container">
+                        <div class="crowd-bar-label">
+                            <span data-ar="الإشغالية" data-en="Occupancy" data-fr="Occupation">الإشغالية</span>
+                            <span id="eastVal">62</span>%
+                        </div>
+                        <div class="crowd-bar">
+                            <div class="crowd-bar-fill" id="eastBar" style="width: 62%;"></div>
+                        </div>
+                    </div>
+                    <p data-ar="تقارير محدّثة كل دقيقة" data-en="Updated every minute" data-fr="Mise à jour chaque minute">تقارير محدّثة كل دقيقة</p>
+                </div>
+
+                <div class="crowd-item">
+                    <h3 data-ar="ساحة النساء الشمالية" data-en="Northern Women Courtyard" data-fr="Cour Nord des Femmes">ساحة النساء الشمالية</h3>
+                    <div class="crowd-bar-container">
+                        <div class="crowd-bar-label">
+                            <span data-ar="الإشغالية" data-en="Occupancy" data-fr="Occupation">الإشغالية</span>
+                            <span id="northVal">38</span>%
+                        </div>
+                        <div class="crowd-bar">
+                            <div class="crowd-bar-fill" id="northBar" style="width: 38%;"></div>
+                        </div>
+                    </div>
+                    <p data-ar="تقارير محدّثة كل دقيقة" data-en="Updated every minute" data-fr="Mise à jour chaque minute">تقارير محدّثة كل دقيقة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section class="ai-assistant">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="المساعد الذكي بقوة الذكاء الاصطناعي" data-en="AI-Powered Smart Assistant" data-fr="Assistant Intelligent Alimenté par l'IA">المساعد الذكي بقوة الذكاء الاصطناعي</h2>
+
+            <div class="ai-explanation">
+                <h3 data-ar="تفاعل ذكي وطبيعي" data-en="Smart & Natural Interaction" data-fr="Interaction Intelligente et Naturelle">تفاعل ذكي وطبيعي</h3>
+                <p data-ar="المساعد الذكي يفهم احتياجات الزوار ويقدم إجابات دقيقة وتوجيهات صحيحة. يعمل باللغات المتعددة ويتعلم من تفاعلات الزوار لتحسين الخدمة بشكل مستمر." data-en="The AI assistant understands visitor needs and provides accurate answers and correct guidance. It works in multiple languages and learns from visitor interactions to continuously improve service." data-fr="L'assistant IA comprend les besoins des visiteurs et fournit des réponses précises et des conseils corrects. Il fonctionne en plusieurs langues et apprend des interactions des visiteurs pour améliorer continuellement le service.">المساعد الذكي يفهم احتياجات الزوار ويقدم إجابات دقيقة وتوجيهات صحيحة. يعمل باللغات المتعددة ويتعلم من تفاعلات الزوار لتحسين الخدمة بشكل مستمر.</p>
+
+                <div class="ai-features">
+                    <div class="ai-feature">
+                        <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem; font-size: 1rem;" data-ar="اللغات المتعددة" data-en="Multiple Languages" data-fr="Langues Multiples">اللغات المتعددة</h4>
+                        <p data-ar="يدعم اللغات العربية والإنجليزية والفرنسية وغيرها" data-en="Supports Arabic, English, French and more" data-fr="Supporte l'arabe, l'anglais, le français et plus">يدعم اللغات العربية والإنجليزية والفرنسية وغيرها</p>
+                    </div>
+
+                    <div class="ai-feature">
+                        <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem; font-size: 1rem;" data-ar="معلومات فورية" data-en="Instant Information" data-fr="Information Instantanée">معلومات فورية</h4>
+                        <p data-ar="إجابات آنية على جميع أسئلة الزوار 24/7" data-en="Instant answers to all visitor questions 24/7" data-fr="Réponses instantanées à toutes les questions des visiteurs 24h/24">إجابات آنية على جميع أسئلة الزوار 24/7</p>
+                    </div>
+
+                    <div class="ai-feature">
+                        <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem; font-size: 1rem;" data-ar="معرفة شاملة" data-en="Comprehensive Knowledge" data-fr="Connaissance Complète">معرفة شاملة</h4>
+                        <p data-ar="يغطي جميع جوانب خدمات المسجد والمعلومات التاريخية" data-en="Covers all aspects of mosque services and historical information" data-fr="Couvre tous les aspects des services de la mosquée et des informations historiques">يغطي جميع جوانب خدمات المسجد والمعلومات التاريخية</p>
+                    </div>
+
+                    <div class="ai-feature">
+                        <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem; font-size: 1rem;" data-ar="توجيه ذكي" data-en="Smart Guidance" data-fr="Orientation Intelligente">توجيه ذكي</h4>
+                        <p data-ar="يقدم مسارات مخصصة بناءً على تفضيلات واحتياجات كل زائر" data-en="Provides personalized routes based on each visitor's preferences" data-fr="Fournit des itinéraires personnalisés en fonction des préférences de chaque visiteur">يقدم مسارات مخصصة بناءً على تفضيلات واحتياجات كل زائر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Section -->
+    <section class="navigation">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="الملاحة الذكية والخرائط التفاعلية" data-en="Smart Navigation & Interactive Maps" data-fr="Navigation Intelligente et Cartes Interactives">الملاحة الذكية والخرائط التفاعلية</h2>
+
+            <div class="nav-explanation">
+                <h3 data-ar="ملاحة دقيقة وسهلة الاستخدام" data-en="Accurate & User-Friendly Navigation" data-fr="Navigation Précise et Facile à Utiliser">ملاحة دقيقة وسهلة الاستخدام</h3>
+                <p data-ar="الخريطة الذكية تعرض موقع الزائر بدقة وتوفر توجيهات فورية. تم تصميم الواجهة بعناية لتكون سهلة الفهم والاستخدام حتى بالنسبة للزوار الذين يزورون المسجد لأول مرة." data-en="The smart map displays the visitor's location accurately and provides instant directions. The interface is carefully designed to be easy to understand and use even for first-time visitors." data-fr="La carte intelligente affiche la localisation du visiteur avec précision et fournit des directions instantanées. L'interface est soigneusement conçue pour être facile à comprendre et à utiliser.">الخريطة الذكية تعرض موقع الزائر بدقة وتوفر توجيهات فورية. تم تصميم الواجهة بعناية لتكون سهلة الفهم والاستخدام حتى بالنسبة للزوار الذين يزورون المسجد لأول مرة.</p>
+
+                <div class="nav-features">
+                    <div class="nav-feature">
+                        <h4 data-ar="تحديد الموقع بدقة" data-en="Precise Location Detection" data-fr="Détection de Localisation Précise">تحديد الموقع بدقة</h4>
+                        <p data-ar="استخدام تقنيات GPS وBluetooth لتحديد موقع الزائر داخل المسجد بدقة عالية" data-en="Using GPS and Bluetooth technologies for accurate visitor location detection" data-fr="Utilisation des technologies GPS et Bluetooth pour une détection précise du lieu du visiteur">استخدام تقنيات GPS وBluetooth لتحديد موقع الزائر داخل المسجد بدقة عالية</p>
+                    </div>
+
+                    <div class="nav-feature">
+                        <h4 data-ar="مسارات متعددة" data-en="Multiple Routes" data-fr="Itinéraires Multiples">مسارات متعددة</h4>
+                        <p data-ar="اختيار أسهل وأسرع المسارات المتاحة مع تجنب المناطق المزدحمة" data-en="Choose the easiest and fastest routes available while avoiding congested areas" data-fr="Choisir les itinéraires les plus faciles et les plus rapides disponibles en évitant les zones encombrées">اختيار أسهل وأسرع المسارات المتاحة مع تجنب المناطق المزدحمة</p>
+                    </div>
+
+                    <div class="nav-feature">
+                        <h4 data-ar="معالم مرئية واضحة" data-en="Clear Visual Landmarks" data-fr="Points de Repère Visuels Clairs">معالم مرئية واضحة</h4>
+                        <p data-ar="علامات وإشارات بصرية تساعد الزائرين على التنقل بسهولة داخل المسجد" data-en="Visual markers and signals to help visitors navigate easily inside the mosque" data-fr="Des marqueurs visuels et des signaux pour aider les visiteurs à naviguer facilement à l'intérieur de la mosquée">علامات وإشارات بصرية تساعد الزائرين على التنقل بسهولة داخل المسجد</p>
+                    </div>
+
+                    <div class="nav-feature">
+                        <h4 data-ar="إرشادات صوتية" data-en="Voice Guidance" data-fr="Guidage Vocal">إرشادات صوتية</h4>
+                        <p data-ar="خيار الإرشادات الصوتية بلغات متعددة لراحة الزوار" data-en="Voice guidance option in multiple languages for visitor convenience" data-fr="Option de guidage vocal en plusieurs langues pour le confort des visiteurs">خيار الإرشادات الصوتية بلغات متعددة لراحة الزوار</p>
+                    </div>
+
+                    <div class="nav-feature">
+                        <h4 data-ar="معلومات المرافق" data-en="Facility Information" data-fr="Informations sur les Équipements">معلومات المرافق</h4>
+                        <p data-ar="معلومات مفصلة عن جميع المرافق والخدمات المتاحة في كل منطقة" data-en="Detailed information about all facilities and services available in each area" data-fr="Informations détaillées sur tous les équipements et services disponibles dans chaque zone">معلومات مفصلة عن جميع المرافق والخدمات المتاحة في كل منطقة</p>
+                    </div>
+
+                    <div class="nav-feature">
+                        <h4 data-ar="مسارات الإمكانية الوصولية" data-en="Accessibility Routes" data-fr="Itinéraires d'Accessibilité">مسارات الإمكانية الوصولية</h4>
+                        <p data-ar="مسارات خاصة لذوي الاحتياجات الخاصة تضمن سهولة الوصول لجميع المناطق" data-en="Special routes for people with special needs ensuring easy access to all areas" data-fr="Itinéraires spéciaux pour les personnes handicapées garantissant un accès facile à tous les domaines">مسارات خاصة لذوي الاحتياجات الخاصة تضمن سهولة الوصول لجميع المناطق</p>
+                    </div>
+                </div>
+
+                <!-- Map Image -->
+                <div style="margin: 3rem 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); background: var(--dark-card); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);">
+                    <img src="4.png" alt="خريطة المناطق" style="width: 100%; height: auto; display: block;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="الخدمات المتكاملة" data-en="Integrated Services" data-fr="Services Intégrés">الخدمات المتكاملة</h2>
+            <p class="section-subtitle" data-ar="مجموعة شاملة من الخدمات المصممة لتلبية احتياجات جميع الزوار" data-en="A comprehensive set of services designed to meet the needs of all visitors" data-fr="Un ensemble complet de services conçus pour répondre aux besoins de tous les visiteurs">مجموعة شاملة من الخدمات المصممة لتلبية احتياجات جميع الزوار</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 data-ar="طلب الخدمات" data-en="Service Requests" data-fr="Demandes de Services">طلب الخدمات</h3>
+                    <p data-ar="يمكن للزوار طلب مختلف الخدمات مثل المساعدة أو النقل أو الخدمات الخاصة مباشرة من التطبيق." data-en="Visitors can request various services such as assistance, transportation, or special services directly from the app." data-fr="Les visiteurs peuvent demander diverses services tels que l'assistance, le transport ou les services spéciaux directement depuis l'application.">يمكن للزوار طلب مختلف الخدمات مثل المساعدة أو النقل أو الخدمات الخاصة مباشرة من التطبيق.</p>
+                    <button class="service-btn" data-ar="اطلب الآن" data-en="Request Now" data-fr="Demander Maintenant">اطلب الآن</button>
+                </div>
+
+                <div class="service-card">
+                    <h3 data-ar="الإبلاغ عن الحالات الطارئة" data-en="Emergency Reporting" data-fr="Signalement d'Urgence">الإبلاغ عن الحالات الطارئة</h3>
+                    <p data-ar="نظام فوري وآمن للإبلاغ عن أي حالة طارئة مع استجابة سريعة من فريق الطوارئ." data-en="An immediate and secure system for reporting any emergency with rapid response from the emergency team." data-fr="Un système immédiat et sécurisé pour signaler toute urgence avec une réaction rapide de l'équipe d'urgence.">نظام فوري وآمن للإبلاغ عن أي حالة طارئة مع استجابة سريعة من فريق الطوارئ.</p>
+                    <button class="service-btn" data-ar="أبلغ الآن" data-en="Report Now" data-fr="Signaler Maintenant">أبلغ الآن</button>
+                </div>
+
+                <div class="service-card">
+                    <h3 data-ar="المعلومات والإرشادات" data-en="Information & Guidance" data-fr="Informations et Conseils">المعلومات والإرشادات</h3>
+                    <p data-ar="معلومات شاملة عن مواقيت الصلاة والفعاليات والخدمات المتاحة مع إرشادات تفصيلية." data-en="Comprehensive information about prayer times, events, and available services with detailed guidance." data-fr="Informations complètes sur les heures de prière, les événements et les services disponibles avec des conseils détaillés.">معلومات شاملة عن مواقيت الصلاة والفعاليات والخدمات المتاحة مع إرشادات تفصيلية.</p>
+                    <button class="service-btn" data-ar="استكشف المزيد" data-en="Learn More" data-fr="En Savoir Plus">استكشف المزيد</button>
+                </div>
+
+                <div class="service-card">
+                    <h3 data-ar="ملاحظاتك وتقييماتك" data-en="Feedback & Reviews" data-fr="Commentaires et Critiques">ملاحظاتك وتقييماتك</h3>
+                    <p data-ar="نحن نقدر آراء الزوار. يمكنك تقديم ملاحظاتك والمساهمة في تحسين الخدمات المستقبلية." data-en="We value visitor opinions. You can provide feedback and contribute to improving future services." data-fr="Nous apprécions les opinions des visiteurs. Vous pouvez fournir des commentaires et contribuer à l'amélioration des services futurs.">نحن نقدر آراء الزوار. يمكنك تقديم ملاحظاتك والمساهمة في تحسين الخدمات المستقبلية.</p>
+                    <button class="service-btn" data-ar="شارك رأيك" data-en="Share Feedback" data-fr="Partager des Commentaires">شارك رأيك</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="التأثير المتوقع" data-en="Expected Impact" data-fr="Impact Attendu">التأثير المتوقع</h2>
+            
+            <div class="impact-explanation">
+                <h3 data-ar="النتائج المقاسة والملموسة" data-en="Measurable & Tangible Results" data-fr="Résultats Mesurables et Tangibles">النتائج المقاسة والملموسة</h3>
+                <p data-ar="المنصة مصممة لتحقيق تحسينات ملموسة في جميع جوانب تجربة الزوار والعمليات التشغيلية." data-en="The platform is designed to achieve measurable improvements in all aspects of visitor experience and operational processes." data-fr="La plateforme est conçue pour réaliser des améliorations mesurables dans tous les aspects de l'expérience des visiteurs et des processus opérationnels.">المنصة مصممة لتحقيق تحسينات ملموسة في جميع جوانب تجربة الزوار والعمليات التشغيلية.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label" data-ar="تحسن في رضا الزوار" data-en="Visitor Satisfaction Improvement" data-fr="Amélioration de la Satisfaction des Visiteurs">تحسن في رضا الزوار</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label" data-ar="تقليل الازدحام" data-en="Congestion Reduction" data-fr="Réduction de l'Encombrement">تقليل الازدحام</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label" data-ar="سرعة الاستجابة للطوارئ" data-en="Emergency Response Speed" data-fr="Vitesse de Réaction aux Urgences">سرعة الاستجابة للطوارئ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label" data-ar="كفاءة العمليات" data-en="Operational Efficiency" data-fr="Efficacité Opérationnelle">كفاءة العمليات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label" data-ar="تحسن في إدارة الموارد" data-en="Resource Management Improvement" data-fr="Amélioration de la Gestion des Ressources">تحسن في إدارة الموارد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label" data-ar="زيادة الزيارات السياحية" data-en="Tourism Visit Increase" data-fr="Augmentation des Visites Touristiques">زيادة الزيارات السياحية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Mockup Section -->
+    <section class="app-mockup">
+        <div class="section-container">
+            <h2 class="section-title" data-ar="تجربة التطبيق" data-en="App Experience" data-fr="Expérience de l'Application">تجربة التطبيق</h2>
+            
+            <div class="mockup-explanation">
+                <h3 data-ar="واجهة احترافية وسهلة الاستخدام" data-en="Professional & User-Friendly Interface" data-fr="Interface Professionnelle et Facile à Utiliser">واجهة احترافية وسهلة الاستخدام</h3>
+                <p data-ar="التطبيق صُمم بناءً على أفضل الممارسات في تصميم التطبيقات، مع التركيز على سهولة الاستخدام والتوافقية مع جميع أنواع الأجهزة الذكية." data-en="The app is designed based on best practices in app design, with focus on ease of use and compatibility with all types of smartphones." data-fr="L'application est conçue selon les meilleures pratiques en matière de conception d'applications, en mettant l'accent sur la facilité d'utilisation et la compatibilité avec tous les types de téléphones intelligents.">التطبيق صُمم بناءً على أفضل الممارسات في تصميم التطبيقات، مع التركيز على سهولة الاستخدام والتوافقية مع جميع أنواع الأجهزة الذكية.</p>
+            </div>
+
+            <div class="mockup-grid">
+                <!-- Smart Navigation Mockup -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary-gold); margin-bottom: 1rem;" data-ar="التوجيه الذكي والملاحة" data-en="Smart Navigation & Guidance" data-fr="Guidance Intelligente et Navigation">التوجيه الذكي والملاحة</div>
+                    </div>
+                    <div class="mockup-frame">
+                        <div class="mockup-notch"></div>
+                        <div class="mockup-screen" style="padding: 0; overflow: hidden; position: relative;">
+                            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1A1F2E 0%, #242B3A 100%); position: relative; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <img src="quba-mosque-map.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;" alt="Quba Mosque Map">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crowd System Mockup -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary-gold); margin-bottom: 1rem;" data-ar="نظام إدارة الازدحام الحي" data-en="Live Crowd Management System" data-fr="Système de Gestion des Foules en Temps Réel">نظام إدارة الازدحام الحي</div>
+                    </div>
+                    <div class="mockup-frame">
+                        <div class="mockup-notch"></div>
+                        <div class="mockup-screen" style="padding: 1.5rem; overflow-y: auto;">
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 0.3rem; text-align: right; font-weight: 600;" data-ar="المصلى الداخلي للرجال" data-en="Men's Main Prayer Hall" data-fr="Salle de Prière Principale des Hommes">المصلى الداخلي للرجال</div>
+                                <div style="height: 4px; background: rgba(212, 175, 55, 0.1); border-radius: 2px; overflow: hidden;">
+                                    <div style="height: 100%; width: 72%; background: linear-gradient(90deg, var(--primary-gold) 0%, var(--accent-cyan) 100%);"></div>
+                                </div>
+                                <div style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 0.2rem; text-align: right;">72%</div>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 0.3rem; text-align: right; font-weight: 600;" data-ar="المصلى الداخلي للنساء" data-en="Women's Main Prayer Hall" data-fr="Salle de Prière Principale des Femmes">المصلى الداخلي للنساء</div>
+                                <div style="height: 4px; background: rgba(212, 175, 55, 0.1); border-radius: 2px; overflow: hidden;">
+                                    <div style="height: 100%; width: 58%; background: linear-gradient(90deg, var(--primary-gold) 0%, var(--accent-cyan) 100%);"></div>
+                                </div>
+                                <div style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 0.2rem; text-align: right;">58%</div>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 0.3rem; text-align: right; font-weight: 600;" data-ar="الساحة الغربية" data-en="Western Courtyard" data-fr="Cour Ouest">الساحة الغربية</div>
+                                <div style="height: 4px; background: rgba(212, 175, 55, 0.1); border-radius: 2px; overflow: hidden;">
+                                    <div style="height: 100%; width: 45%; background: linear-gradient(90deg, var(--primary-gold) 0%, var(--accent-cyan) 100%);"></div>
+                                </div>
+                                <div style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 0.2rem; text-align: right;">45%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Mockup - Golf Cart Request -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary-gold); margin-bottom: 1rem;" data-ar="المساعد الذكي - طلب خدمة" data-en="AI Assistant - Service Request" data-fr="Assistant IA - Demande de Service">المساعد الذكي - طلب خدمة</div>
+                    </div>
+                    <div class="mockup-frame">
+                        <div class="mockup-notch"></div>
+                        <div class="mockup-screen" style="padding: 1rem; display: flex; flex-direction: column;">
+                            <div style="flex: 1; overflow-y: auto; margin-bottom: 1rem;">
+                                <div style="margin-bottom: 0.8rem; display: flex; justify-content: flex-start;">
+                                    <div style="background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 8px; padding: 0.7rem; max-width: 85%; font-size: 0.75rem; color: var(--gold-light);" data-ar="أحتاج إلى عربة قولف" data-en="I need a golf cart" data-fr="J'ai besoin d'une voiturette">أحتاج إلى عربة قولف</div>
+                                </div>
+                                <div style="margin-bottom: 0.8rem; display: flex; justify-content: flex-end;">
+                                    <div style="background: rgba(78, 205, 196, 0.15); border: 1px solid rgba(78, 205, 196, 0.2); border-radius: 8px; padding: 0.7rem; max-width: 85%; font-size: 0.75rem; color: var(--accent-cyan); text-align: right;" data-ar="خليك في موقعك الحالي ✓ يتجه إليك سائق الآن" data-en="Stay in your location ✓ Driver heading to you now" data-fr="Restez à votre emplacement ✓ Le chauffeur vient vers vous">خليك في موقعك الحالي ✓ يتجه إليك سائق الآن</div>
+                                </div>
+                            </div>
+                            <div style="height: 1px; background: var(--border-color); margin-bottom: 0.5rem;"></div>
+                            <div style="font-size: 0.65rem; color: var(--text-tertiary); text-align: center;" data-ar="وقت الوصول: 3 دقائق" data-en="ETA: 3 minutes" data-fr="ETA: 3 minutes">وقت الوصول: 3 دقائق</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tourism Guide Mockup - Quba Mosque Info -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary-gold); margin-bottom: 1rem;" data-ar="دليل السياحة الثقافي" data-en="Cultural Tourism Guide" data-fr="Guide Touristique Culturel">دليل السياحة الثقافي</div>
+                    </div>
+                    <div class="mockup-frame">
+                        <div class="mockup-notch"></div>
+                        <div class="mockup-screen" style="padding: 1rem; overflow-y: auto;">
+                            <div style="margin-bottom: 1rem;">
+                                <div style="background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 8px; padding: 0.7rem; font-size: 0.7rem; color: var(--gold-light); text-align: right;" data-ar="ما فضل مسجد قباء؟" data-en="What's the virtue of Quba Mosque?" data-fr="Quels sont les mérites de la Mosquée Quba?">ما فضل مسجد قباء؟</div>
+                            </div>
+                            <div style="background: rgba(78, 205, 196, 0.08); border: 1px solid rgba(78, 205, 196, 0.2); border-radius: 8px; padding: 1rem; font-size: 0.7rem; line-height: 1.4; color: var(--text-secondary); text-align: right;">
+                                <div style="color: var(--primary-gold); margin-bottom: 0.5rem; font-weight: 600;" data-ar="مسجد قباء" data-en="Quba Mosque" data-fr="Mosquée Quba">مسجد قباء</div>
+                                <div data-ar="أول مسجد بني في الإسلام على التقوى. بناه الرسول ﷺ عند هجرته من مكة. فيه بئر الخاتم الشهيرة." data-en="The first mosque built in Islam on piety. Built by the Prophet upon his migration from Mecca. Contains the famous Khatem Well." data-fr="La première mosquée construite en Islam sur la piété. Construite par le Prophète lors de son exode de La Mecque.">أول مسجد بني في الإسلام على التقوى. بناه الرسول ﷺ عند هجرته من مكة. فيه بئر الخاتم الشهيرة.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Mockup -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary-gold); margin-bottom: 1rem;" data-ar="خدمات متعددة" data-en="Multiple Services" data-fr="Services Multiples">خدمات متعددة</div>
+                    </div>
+                    <div class="mockup-frame">
+                        <div class="mockup-notch"></div>
+                        <div class="mockup-screen" style="padding: 1rem;">
+                            <div style="margin-bottom: 0.8rem;">
+                                <div style="height: 32px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--primary-gold); margin-bottom: 0.8rem; font-weight: 600;" data-ar="طلب مساعدة" data-en="Request Help" data-fr="Demander l'Aide">طلب مساعدة</div>
+                                <div style="height: 32px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--primary-gold); margin-bottom: 0.8rem; font-weight: 600;" data-ar="خدمات خاصة" data-en="Special Services" data-fr="Services Spéciaux">خدمات خاصة</div>
+                                <div style="height: 32px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--primary-gold); font-weight: 600;" data-ar="إبلاغ طارئ" data-en="Emergency Report" data-fr="Signaler Urgence">إبلاغ طارئ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Mockup -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary-gold); margin-bottom: 1rem;" data-ar="التقييم والملاحظات" data-en="Feedback & Rating" data-fr="Commentaires et Évaluation">التقييم والملاحظات</div>
+                    </div>
+                    <div class="mockup-frame">
+                        <div class="mockup-notch"></div>
+                        <div class="mockup-screen" style="padding: 1rem;">
+                            <div style="text-align: center; margin-bottom: 1rem;">
+                                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⭐⭐⭐⭐⭐</div>
+                                <div style="font-size: 0.8rem; color: var(--primary-gold); margin-bottom: 0.5rem; font-weight: 600;" data-ar="قيّم تجربتك" data-en="Rate Your Experience" data-fr="Évaluez Votre Expérience">قيّم تجربتك</div>
+                            </div>
+                            <div style="height: 60px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--text-tertiary); text-align: center;" data-ar="أضف ملاحظاتك" data-en="Add Your Feedback" data-fr="Ajoutez Vos Commentaires">أضف ملاحظاتك</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="section-container">
+            <div class="footer-content">
+                <h3 data-ar="خاتم قباء" data-en="Khatem Quba" data-fr="Khatem Quba">خاتم قباء</h3>
+                <p data-ar="منصة رقمية ذكية لتحسين تجربة زوار مسجد قباء" data-en="A smart digital platform to improve visitor experience at Quba Mosque" data-fr="Une plateforme numérique intelligente pour améliorer l'expérience des visiteurs à la Mosquée Quba">منصة رقمية ذكية لتحسين تجربة زوار مسجد قباء</p>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-tertiary);" data-ar="التصميم: راح يصمم" data-en="Design: Will Be Designed" data-fr="Conception: Sera Conçu">التصميم: راح يصمم</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'ar';
+        let crowdData = {
+            men: 72,
+            women: 58,
+            west: 45,
+            east: 62,
+            north: 38
+        };
+
+        function switchLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                const text = el.dataset[lang];
+                if (text && !el.classList.contains('lang-btn')) {
+                    el.textContent = text;
+                }
+            });
+        }
+
+        function updateCrowd() {
+            const update = (key, min, max, range) => {
+                let val = crowdData[key] + (Math.random() * range - range / 2);
+                crowdData[key] = Math.max(min, Math.min(max, val));
+                return Math.round(crowdData[key]);
+            };
+
+            document.getElementById('menVal').textContent = update('men', 30, 90, 10);
+            document.getElementById('menBar').style.width = crowdData.men + '%';
+            
+            document.getElementById('womenVal').textContent = update('women', 20, 80, 8);
+            document.getElementById('womenBar').style.width = crowdData.women + '%';
+            
+            document.getElementById('westVal').textContent = update('west', 15, 75, 6);
+            document.getElementById('westBar').style.width = crowdData.west + '%';
+            
+            document.getElementById('eastVal').textContent = update('east', 25, 85, 8);
+            document.getElementById('eastBar').style.width = crowdData.east + '%';
+            
+            document.getElementById('northVal').textContent = update('north', 10, 65, 5);
+            document.getElementById('northBar').style.width = crowdData.north + '%';
+        }
+
+        window.addEventListener('load', () => {
+            switchLang('ar');
+            updateCrowd();
+            setInterval(updateCrowd, 2000);
+        });
+
+        document.querySelectorAll('.btn-primary, .btn-secondary, .service-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const text = this.dataset[currentLang];
+                alert(text || 'تم تسجيل طلبك - Your request has been recorded');
+            });
+        });
+    </script>
+
+</body>
+</html>
